@@ -1,0 +1,21 @@
+Week 6: Voice-Based Customer Support Agent
+Introduction
+RelayPay is a B2B SaaS company that provides cross-border payments and invoicing tools for African startups and SMEs. 
+Its customers use the product to send and receive international payments, issue invoices in multiple currencies, manage payouts to contractors, and reconcile transactions inside a single dashboard.
+As the company has grown, customer support has become increasingly difficult to scale. The support team receives a high volume of inbound questions related to onboarding, pricing and fees, payout timelines, failed or delayed transactions, invoicing, and compliance requirements. 
+Many of these questions are repetitive and well-documented, yet agents still spend significant time searching internal documentation and past tickets to respond. 
+At the same time, some questions are sensitive or ambiguous and must be handled carefully to avoid misinformation or loss of trust.
+RelayPay wants to introduce a voice-based customer service agent that can handle first-line support for common customer questions. 
+Customers should be able to ask questions using their voice through a simple webpage and receive spoken responses in return. 
+When a user asks a question, the system should decide how to respond, retrieve information from approved knowledge sources and use that context to respond accurately and consistently.
+The goal of this project is to build a production ready customer service agent using Claude code, n8n, VAPI and RAG that mirrors how a real support team operates. 
+RelayPay has provided a front-end visual brand asset that represents how customer-facing interfaces should appear, and the web interface built for this project should reflect that visual direction.
+In some cases, the agent should answer directly using the retrieved context. In others, it should either ask a clarifying question, escalate the issue to a human agent, or clearly state that it cannot confidently provide an answer. 
+All interactions should be grounded in approved documentation, avoid guessing, and reflect the judgment expected from a real customer support system.
+Deliverables
+Your completed n8n workflow JSON
+A link to your interface
+A short Loom video showing how the automation works
+Answer the questions in your reflection sheet for this project
+A one pager explaining how your automation works and how to use it.
+Resources

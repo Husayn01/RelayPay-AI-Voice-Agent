@@ -1,0 +1,52 @@
+﻿RelayPay – Front-End Visual Brand Asset
+This document represents the visual brand asset for RelayPay. It is intended to guide the appearance of the customer-facing front-end interface for the Customer Service Agent.
+________________
+
+
+Brand Overview
+RelayPay is a B2B fintech product used by founders, finance leads, and operations teams to manage cross-border payments and invoicing. The product deals directly with money, compliance, and trust-sensitive workflows.
+As a result, the interface should feel:
+* Professional
+* Calm
+* Minimal
+* Trustworthy
+The UI should avoid anything playful, flashy, or experimental.
+________________
+
+
+Logo
+
+The logo should be placed:
+* At the top-left of the interface, or
+* Centered at the top for single-screen flows
+The logo should not be animated or stylised beyond basic sizing and spacing.
+________________
+
+
+Color Palette
+Use the following colors consistently across the interface:
+* Primary Brand Color: Deep Blue
+* Secondary / Accent Color: Teal Blue
+* Background Color: Off-White / Light Grey
+Buttons, active states, and highlights should use the primary or accent color sparingly.
+________________
+
+
+Typography
+Use a clean, modern, sans-serif font.
+Preferred options:
+* Inter
+* System UI font stack (default OS fonts)
+Avoid decorative fonts, monospace fonts, or large variations in font weight.
+________________
+
+
+What to Avoid
+* Bright or neon colors
+* Gradients
+* Emojis
+* Chat-bubble heavy designs
+* Experimental layouts
+* Over-branding
+If unsure, default to simpler and more neutral.
+________________

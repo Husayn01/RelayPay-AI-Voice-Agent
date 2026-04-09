@@ -1,0 +1,164 @@
+# AAT Program Handbook
+
+## About AAT Program
+
+Welcome to the Automation Assistant Training Program. 
+
+Over the next six weeks, you'll work on practical automation projects that simulate the kinds of problems startups and solo founders face. 
+
+Your focus won't just be on “making it work,” but on how you approach the problem, structure the solution, and communicate your thinking.
+
+You’ll learn through hands-on projects, real examples, and practical feedback, so you can graduate ready to work with founders and teams who value what you bring to the table.
+
+Our goal is to help you become job-ready and place you with founders after the program.
+
+## Placement Pathway
+
+One of the primary goals of this program is placement with founders after completion.
+
+To be considered for placement opportunities, participants must meet minimum performance and participation standards across the six weeks.
+
+These include maintaining strong project scores, consistent daily check-ins, active attendance in presentations and retros, and on-time submission of all projects.
+
+Full placement requirements are outlined later in this handbook.
+
+## What You’ll Learn
+
+- How to build automations using Make, n8n, Airtable, Google Sheets and VAPI, primarily.
+- How to communicate clearly and proactively in remote work.
+- How to document, debug, and improve automations over time.
+
+By the end, you’ll have a project portfolio demonstrating your skills and the confidence to deliver value.
+
+## The Program Features and **Experience**
+
+### **Pods Structure**
+
+You’ll be part of a **pod**, a small group of 13 participants led by a dedicated instructor.
+
+**How Pods Work:**
+
+- Your instructor will **review your projects, provide scores, and track your progress.**
+- You’ll be able to share ideas and troubleshoot with pod members.
+- We’ll add you to your respective pods at the start of the program.
+
+Think of your pod as your first professional team. Lean on each other, share what you’re learning, and stay accountable together.
+
+### Program Schedule Overview
+
+The program runs for 6 weeks which are designed to simulate a professional work rhythm, moving from learning core skills to applying them independently. 
+
+The weekly flow is built around hands-on building, live collaboration, and structured reflection.
+
+You'll start each week with a new project brief and end it by presenting your work. 
+
+In between, you'll have access to optional office hours for support and daily standups to maintain momentum. 
+
+Live sessions like presentations and retros are mandatory, as they are critical for developing your ability to communicate and improve your work, a key part of working with founders.
+
+Sync your pod’s calendar to your own. This will help you stay updated on all session timings and important program deadlines.
+
+You can also see below for an overview of the schedule.
+
+![Screenshot 2026-02-26 at 17.10.55.png](attachment:45be2580-590a-4b50-9ab7-7ff17cb949ad:Screenshot_2026-02-26_at_17.10.55.png)
+
+### Time commitment
+
+On average, you can expect to spend at least 25 hours per week on learning and building. The Office hours and weekly presentations would be 1 - 2 hours per session, from 6 pm - 7 or 8pm WAT.
+
+### Projects
+
+Each week, you’ll be expected to complete a hands-on automation project that simulates real automation work.
+
+You’ll find the project brief (PRD) and relevant resources on [the project PRD page](https://www.notion.so/Project-PRDs-218582835a54807b89d4f4bb3a982b81?pvs=21). 
+
+You’ll submit your work in your personal project page, access should already be in your inbox or will be shared shortly. 
+
+Projects are **due every Friday by 11:59 pm**, and your instructor will review your work and leave feedback over the weekend.
+
+### Daily Standups
+
+Daily standup is a short check-in where you share what you worked on yesterday, what you plan to do today, and where you’re stuck.
+
+It helps you stay accountable and gives us visibility into your progress.
+
+We’ll do these standups live during the first week to build rhythm and get everyone comfortable. After that, they’ll happen asynchronously via a google form.
+
+For the live standups, it would be structured on a pod by pod basis and anchored by the sourcing sprints team.
+
+### Office Hours
+
+Office hours are optional live sessions where you can ask questions, get unblocked, and talk through your project with support. 
+
+They’re designed to help you make progress without getting stuck for too long.
+
+The sourcing sprints team will anchor these sessions thrice a week, creating space for feedback, guidance, and clarification.
+
+### Weekly Presentations
+
+At the end of each week, we’ll hold a live session where participants will be **randomly selected** to present their project and walk through how they built it.
+
+This helps everyone practice explaining their work and learn from each other’s thinking. 
+
+Attendance is compulsory for all participants, and it **will be recorded via a brief survey at the end of each session.**
+
+### Project Retros
+
+Held at the start of each week, Project Retros are sessions where your instructor reviews common themes from the previous week’s projects. 
+
+This isn’t just feedback on your work; it’s a chance to see how others approached the same problem, learn from recurring mistakes, and discover better ways to structure your automations.
+
+These sessions are mandatory and your attendance **will be recorded via a brief survey at the end of each session.** 
+
+### Mid-program 1:1
+
+We’ll hold 1:1 check-ins with each participant during the third week of the program to get a sense of how you’re progressing and where you might need support. 
+
+These sessions are meant to be honest, reflective, and focused on your growth. We’ll share a short guide beforehand that outlines what to expect, the format, and questions you’ll be asked. 
+
+The Sourcing Sprints team will be anchoring and conducting the 1:1s.
+
+### Communication Channels
+
+<aside>
+🔊 We share announcements and upcoming events through the general channel on **Discord** and ****via **Email** each week.
+
+</aside>
+
+## Getting the most out of the Program
+
+The primary goal of this program is to simulate working as an automation assistant with a founder. To succeed, you need to:
+
+### Take ownership of your progress
+
+This means: 
+
+- Managing your time
+- Asking questions early
+- Communicating clearly
+- Submitting your work consistently
+- Accepting and implementing feedback
+
+### In Addition
+
+Every project aims to test 3 things in particular: 
+
+- How well you are able to actually build a robust and efficient automation that handles edge cases properly.
+- How well you are able to actually communicate and explain your work.
+- How well you understand why your solution works and what could be improved upon in the project.
+
+So make sure you take these into consideration every time you build projects and make submissions.
+
+## Placement Requirements
+
+Our goal is to prepare you to work directly with founders after the program. To be considered for placement opportunities, you must meet the following minimum requirements:
+
+- **Score at least 11 out of 15 overall**
+- **Complete at least 24 out of 29 daily check-ins**
+- **Attend at least 5 out of 6 weekly presentation meetings**
+- **Attend at least 4 out of 5 retros**
+- **Submit all 6 out of 6 projects on time**
+
+These requirements reflect consistency, reliability, and performance — the same qualities founders expect when working with an automation assistant.
+
+Meeting these criteria guarantees your completion of the program/graduation which in turn qualifies you for placement after the program.
