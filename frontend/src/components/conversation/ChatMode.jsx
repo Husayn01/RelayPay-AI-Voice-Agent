@@ -36,16 +36,22 @@ export default function ChatMode({ assistant }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          action: 'sendMessage',
+          message: userText,
           sessionId: sessionIdRef.current,
-          chatInput: userText,
+          mode: 'chat',
         }),
       })
 
       if (!res.ok) throw new Error(`Request failed: ${res.status}`)
 
       const data = await res.json()
-      const reply = data.output || data.text || data.response || (typeof data === 'string' ? data : 'I was unable to process that request.')
+      // Handle both VAPI tool-response format and plain text
+      let reply
+      if (data.results && data.results[0]) {
+        reply = data.results[0].result
+      } else {
+        reply = data.output || data.text || data.response || (typeof data === 'string' ? data : 'I was unable to process that request.')
+      }
 
       setMessages((prev) => [
         ...prev,

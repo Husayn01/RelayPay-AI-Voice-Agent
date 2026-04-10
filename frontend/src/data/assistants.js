@@ -1,6 +1,6 @@
 export const VAPI_PUBLIC_KEY = import.meta.env.VITE_VAPI_PUBLIC_KEY || '69a73d56-6eef-4e61-9d7e-e589672a7a7d'
 
-export const N8N_CHAT_WEBHOOK = import.meta.env.VITE_N8N_CHAT_WEBHOOK || ''
+export const N8N_CHAT_WEBHOOK = import.meta.env.VITE_N8N_CHAT_WEBHOOK || 'https://cohort2pod3.app.n8n.cloud/webhook/relaypay-voice-agent-support'
 
 export const assistants = [
   {
