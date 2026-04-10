@@ -1,4 +1,4 @@
-export default function CallLogsPage({ logs, onClear }) {
+export default function CallLogsPage({ logs, loading, onClear, onRefresh }) {
   return (
     <div className="max-w-6xl mx-auto px-6 py-8">
       {/* Header */}
@@ -9,14 +9,25 @@ export default function CallLogsPage({ logs, onClear }) {
             {logs.length} conversation{logs.length !== 1 ? 's' : ''} recorded
           </p>
         </div>
-        {logs.length > 0 && (
-          <button
-            onClick={onClear}
-            className="text-sm text-text-muted hover:text-error transition-colors cursor-pointer"
-          >
-            Clear all
-          </button>
-        )}
+        <div className="flex items-center gap-3">
+          {onRefresh && (
+            <button
+              onClick={onRefresh}
+              disabled={loading}
+              className="text-sm text-teal hover:text-teal-hover transition-colors cursor-pointer disabled:opacity-50"
+            >
+              {loading ? 'Loading...' : 'Refresh'}
+            </button>
+          )}
+          {logs.length > 0 && onClear && (
+            <button
+              onClick={onClear}
+              className="text-sm text-text-muted hover:text-error transition-colors cursor-pointer"
+            >
+              Clear local
+            </button>
+          )}
+        </div>
       </div>
 
       {logs.length === 0 ? (
@@ -36,10 +47,11 @@ export default function CallLogsPage({ logs, onClear }) {
         <div className="bg-card rounded-xl border border-border overflow-hidden animate-fade-in">
           {/* Table header - desktop */}
           <div className="hidden md:grid grid-cols-12 gap-4 px-5 py-3 bg-off-white border-b border-border text-xs font-semibold text-text-muted uppercase tracking-wider">
-            <div className="col-span-4">Assistant</div>
-            <div className="col-span-3">Date & Time</div>
-            <div className="col-span-2">Mode</div>
+            <div className="col-span-3">Caller</div>
+            <div className="col-span-2">Date</div>
             <div className="col-span-2">Duration</div>
+            <div className="col-span-2">Outcome</div>
+            <div className="col-span-2">Sentiment</div>
             <div className="col-span-1">Status</div>
           </div>
 
@@ -50,37 +62,26 @@ export default function CallLogsPage({ logs, onClear }) {
                 key={log.id}
                 className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 px-5 py-4 hover:bg-off-white/60 transition-colors"
               >
-                {/* Assistant */}
-                <div className="md:col-span-4 flex items-center gap-3">
-                  <div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 ${
-                    log.mode === 'voice' ? 'bg-teal-50' : 'bg-deep-blue-50'
-                  }`}>
-                    {log.mode === 'voice' ? (
-                      <svg className="w-4 h-4 text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M19 10v1a7 7 0 01-14 0v-1"/></svg>
-                    ) : (
-                      <svg className="w-4 h-4 text-deep-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-                    )}
+                {/* Caller */}
+                <div className="md:col-span-3 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 bg-teal-50">
+                    <svg className="w-4 h-4 text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M19 10v1a7 7 0 01-14 0v-1"/></svg>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-text-primary">{log.assistantName}</p>
+                    <p className="text-sm font-medium text-text-primary">{log.customerName || log.assistantName || 'Unknown'}</p>
+                    {log.customerEmail && (
+                      <p className="text-xs text-text-muted truncate max-w-[180px]">{log.customerEmail}</p>
+                    )}
+                    {/* Mobile date */}
                     <p className="text-xs text-text-muted md:hidden">
-                      {new Date(log.timestamp).toLocaleDateString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                      {log.timestamp ? new Date(log.timestamp).toLocaleDateString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'}
                     </p>
                   </div>
                 </div>
 
                 {/* Date */}
-                <div className="hidden md:flex md:col-span-3 items-center text-sm text-text-secondary">
-                  {new Date(log.timestamp).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
-                </div>
-
-                {/* Mode */}
-                <div className="hidden md:flex md:col-span-2 items-center">
-                  <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${
-                    log.mode === 'voice' ? 'bg-teal-50 text-teal' : 'bg-deep-blue-50 text-deep-blue'
-                  }`}>
-                    {log.mode === 'voice' ? 'Voice Call' : 'Chat'}
-                  </span>
+                <div className="hidden md:flex md:col-span-2 items-center text-sm text-text-secondary">
+                  {log.timestamp ? new Date(log.timestamp).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) : '—'}
                 </div>
 
                 {/* Duration */}
@@ -88,9 +89,32 @@ export default function CallLogsPage({ logs, onClear }) {
                   {log.duration ? formatDuration(log.duration) : '—'}
                 </div>
 
-                {/* Status */}
+                {/* Outcome */}
+                <div className="hidden md:flex md:col-span-2 items-center">
+                  {log.outcome && (
+                    <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${outcomeStyle(log.outcome)}`}>
+                      {log.outcome}
+                    </span>
+                  )}
+                </div>
+
+                {/* Sentiment */}
+                <div className="hidden md:flex md:col-span-2 items-center">
+                  {log.sentiment && (
+                    <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${sentimentStyle(log.sentiment)}`}>
+                      {log.sentiment}
+                    </span>
+                  )}
+                </div>
+
+                {/* Status dot */}
                 <div className="hidden md:flex md:col-span-1 items-center">
-                  <span className="w-2 h-2 rounded-full bg-success" />
+                  <span className={`w-2 h-2 rounded-full ${
+                    log.outcome === 'Resolved' ? 'bg-success' :
+                    log.outcome === 'Escalated' ? 'bg-warning' :
+                    log.outcome === 'Abandoned' ? 'bg-error' :
+                    'bg-text-muted'
+                  }`} />
                 </div>
               </div>
             ))}
@@ -107,4 +131,24 @@ function formatDuration(seconds) {
   const s = seconds % 60
   if (m === 0) return `${s}s`
   return `${m}m ${s}s`
+}
+
+function outcomeStyle(outcome) {
+  switch (outcome) {
+    case 'Resolved': return 'bg-green-50 text-success'
+    case 'Escalated': return 'bg-amber-50 text-warning'
+    case 'Abandoned': return 'bg-red-50 text-error'
+    default: return 'bg-gray-100 text-text-secondary'
+  }
+}
+
+function sentimentStyle(sentiment) {
+  switch (sentiment) {
+    case 'Happy':
+    case 'Satisfied': return 'bg-green-50 text-success'
+    case 'Neutral': return 'bg-gray-100 text-text-secondary'
+    case 'Frustrated':
+    case 'Angry': return 'bg-red-50 text-error'
+    default: return 'bg-gray-100 text-text-secondary'
+  }
 }

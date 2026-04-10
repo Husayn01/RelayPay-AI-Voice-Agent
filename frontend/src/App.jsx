@@ -10,7 +10,7 @@ import { useCallLogs } from './hooks/useCallLogs'
 export default function App() {
   const [page, setPage] = useState('home')
   const [conversation, setConversation] = useState(null) // { assistant, mode }
-  const { logs, addLog, clearLogs } = useCallLogs()
+  const { logs, loading: logsLoading, addLog, clearLogs, refresh: refreshLogs } = useCallLogs()
 
   const openConversation = useCallback((assistant, mode) => {
     setConversation({ assistant, mode })
@@ -60,7 +60,7 @@ export default function App() {
       case 'calendar':
         return <CalendarPage />
       case 'logs':
-        return <CallLogsPage logs={logs} onClear={clearLogs} />
+        return <CallLogsPage logs={logs} loading={logsLoading} onClear={clearLogs} onRefresh={refreshLogs} />
       default:
         return null
     }

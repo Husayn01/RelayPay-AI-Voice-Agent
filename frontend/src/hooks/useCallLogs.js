@@ -36,13 +36,18 @@ async function fetchFromAirtable() {
     const f = rec.fields
     return {
       id: rec.id,
-      timestamp: f['Timestamp'] || f['Created'] || rec.createdTime || '',
-      assistantName: f['Assistant Name'] || f['Assistant'] || 'Support Agent',
-      mode: f['Mode'] || f['Call Type'] || 'voice',
-      duration: f['Duration'] || f['Call Duration'] || 0,
-      summary: f['Summary'] || f['Transcript'] || '',
-      callerName: f['Caller Name'] || f['User Name'] || '',
-      status: f['Status'] || 'completed',
+      callId: f['Call ID'] || '',
+      timestamp: rec.createdTime || '',
+      assistantName: 'Support Agent',
+      customerName: f['Customer Name'] || '',
+      customerEmail: f['Customer Email'] || '',
+      mode: 'voice',
+      duration: f['Call Duration'] || 0,
+      summary: f['Call Summary'] || '',
+      outcome: f['Call Outcome'] || '',
+      sentiment: f['User Sentiment'] || '',
+      recordingUrl: f['Recording URL'] || '',
+      status: f['Call Outcome'] || 'completed',
     }
   })
 }

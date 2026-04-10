@@ -52,7 +52,7 @@ function parseAppointmentTime(raw) {
 
 async function fetchFromAirtable() {
   const tableRef = AIRTABLE_TABLE_ID || 'Escalations'
-  const url = `https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/${encodeURIComponent(tableRef)}?filterByFormula={Call Booked}=TRUE()&sort[0][field]=Appointment Time&sort[0][direction]=desc`
+  const url = `https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/${encodeURIComponent(tableRef)}?filterByFormula=AND({Call Booked}=TRUE(),{Appointment Time}!='')&sort[0][field]=Appointment Time&sort[0][direction]=desc`
 
   const res = await fetch(url, {
     headers: { Authorization: `Bearer ${AIRTABLE_API_KEY}` },
