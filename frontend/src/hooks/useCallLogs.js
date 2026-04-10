@@ -24,7 +24,7 @@ function saveLocalLogs(logs) {
 
 async function fetchFromAirtable() {
   const tableRef = AIRTABLE_TABLE_ID || 'Call Logs'
-  const url = `https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/${encodeURIComponent(tableRef)}?sort[0][field]=Timestamp&sort[0][direction]=desc&maxRecords=50`
+  const url = `https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/${encodeURIComponent(tableRef)}?maxRecords=50`
 
   const res = await fetch(url, {
     headers: { Authorization: `Bearer ${AIRTABLE_API_KEY}` },
